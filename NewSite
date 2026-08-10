@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ГлобалТрансИнвест — производственный аутсорсинг</title>
+
+<meta name="description" content="ООО «ГлобалТрансИнвест» — ремонт технологического оборудования и строительно-монтажные работы. Производственный аутсорсинг с 2019 года.">
+
+<style>
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090b0d;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #ffb000;
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(255,176,0,.8);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 22px 0;
+    transition: .35s ease;
+}
+
+header.scrolled {
+    padding: 13px 0;
+    background: rgba(9,11,13,.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffb000;
+}
+
+.nav {
+    display: flex;
+    gap: 25px;
+    font-size: 14px;
+    color: #d5d5d5;
+}
+
+.nav a {
+    position: relative;
+    transition: .25s;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #ffb000;
+    transition: .25s;
+}
+
+.nav a:hover {
+    color: #ffb000;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    width: 45px;
+    height: 45px;
+    border: 1px solid #333;
+    background: rgba(255,255,255,.03);
+    color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: #fff;
+    margin: 5px auto;
+    transition: .3s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 780px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,7,9,.99) 0%,
+            rgba(5,7,9,.93) 42%,
+            rgba(5,7,9,.65) 100%
+        ),
+        radial-gradient(
+            circle at 82% 35%,
+            rgba(255,176,0,.18) 0,
+            transparent 32%
+        ),
+        #101315;
+}
+
+/* Animated background grid */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        90deg,
+        black,
+        transparent 80%
+    );
+
+    animation: gridMove 18s linear infinite;
+}
+
+@keyframes gridMove {
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(55px,55px);
+    }
+}
+
+/* Glow */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -180px;
+    bottom: -280px;
+
+    width: 650px;
+    height: 650px;
+
+    border: 110px solid rgba(255,176,0,.06);
+    transform: rotate(25deg);
+
+    animation: heroSquare 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroSquare {
+    from {
+        transform: rotate(25deg) translate(0,0);
+    }
+
+    to {
+        transform: rotate(38deg) translate(-30px,-30px);
+    }
+}
+
+.hero-content {
+    max-width: 790px;
+    position: relative;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-block;
+    border-left: 4px solid #ffb000;
+    padding-left: 12px;
+    color: #ffb000;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 22px;
+    animation: fadeUp .8s ease both;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 82px);
+    line-height: .95;
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 28px;
+    letter-spacing: -2px;
+
+    animation: titleReveal 1s cubic-bezier(.16,1,.3,1) both;
+}
+
+h1 span {
+    color: #ffb000;
+    text-shadow: 0 0 30px rgba(255,176,0,.18);
+}
+
+.hero-text {
+    font-size: clamp(18px, 3vw, 24px);
+    color: #d1d1d1;
+    max-width: 680px;
+    margin-bottom: 35px;
+
+    animation: fadeUp 1s .25s ease both;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    animation: fadeUp 1s .4s ease both;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 54px;
+    padding: 0 27px;
+
+    font-weight: 800;
+    border-radius: 4px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: .55s;
+}
+
+.btn:hover::before {
+    left: 140%;
+}
+
+.btn-primary {
+    background: #ffb000;
+    color: #111;
+    box-shadow: 0 10px 30px rgba(255,176,0,.13);
+}
+
+.btn-primary:hover {
+    background: #ffc43d;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(255,176,0,.22);
+}
+
+.btn-outline {
+    border: 1px solid #555;
+    color: #fff;
+}
+
+.btn-outline:hover {
+    border-color: #ffb000;
+    color: #ffb000;
+    transform: translateY(-4px);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 105px 0;
+    position: relative;
+}
+
+.section-dark {
+    background: #090b0d;
+}
+
+.section-light {
+    background: #121619;
+}
+
+.section-title {
+    font-size: clamp(34px, 5vw, 54px);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+.section-title span {
+    color: #ffb000;
+}
+
+.section-subtitle {
+    color: #9da2a5;
+    max-width: 700px;
+    margin-bottom: 48px;
+    font-size: 17px;
+}
+
+/* =========================
+   REVEAL ANIMATIONS
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-45px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text {
+    color: #c4c8ca;
+    font-size: 18px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat {
+    background: #171b1e;
+    border: 1px solid #272d31;
+    padding: 30px;
+    min-height: 145px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease;
+}
+
+.stat::before {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    right: -25px;
+    bottom: -25px;
+    border: 20px solid rgba(255,176,0,.05);
+    transform: rotate(45deg);
+    transition: .4s;
+}
+
+.stat:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,176,0,.65);
+    background: #1a1f22;
+}
+
+.stat:hover::before {
+    transform: rotate(65deg) scale(1.2);
+}
+
+.stat-number {
+    font-size: 38px;
+    font-weight: 900;
+    color: #ffb000;
+}
+
+.stat-text {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.service {
+    background: #171b1e;
+    border: 1px solid #272d31;
+    padding: 32px;
+    min-height: 205px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.service::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: #ffb000;
+    transition: .4s;
+}
+
+.service:hover {
+    border-color: rgba(255,176,0,.6);
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.25);
+}
+
+.service:hover::after {
+    width: 100%;
+}
+
+.service-number {
+    color: #ffb000;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.service h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.service p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project {
+    background: #171b1e;
+    border-left: 4px solid #ffb000;
+    padding: 30px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+    background: #1a1f22;
+    box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+.project h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.project-tag {
+    display: inline-block;
+    margin-top: 18px;
+    color: #ffb000;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   WHY
+========================= */
+
+.why {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.why-item {
+    padding: 30px;
+    background: #0d1012;
+    border: 1px solid #272d31;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+.why-item:hover {
+    transform: translateY(-7px);
+    border-color: #ffb000;
+}
+
+.why-item strong {
+    display: block;
+    color: #ffb000;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.why-item span {
+    color: #bbb;
+}
+
+/* =========================
+   CONTACTS
+========================= */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-card {
+    background: #171b1e;
+    padding: 38px;
+    border: 1px solid #292f33;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,176,0,.45);
+}
+
+.contact-row {
+    margin-bottom: 25px;
+}
+
+.contact-label {
+    color: #777;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.contact-value {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.contact-value a {
+    transition: .25s;
+}
+
+.contact-value a:hover {
+    color: #ffb000;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid #24282b;
+    color: #666;
+    font-size: 13px;
+    background: #090b0d;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* =========================
+   BACK TO TOP
+========================= */
+
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffb000;
+    color: #111;
+
+    border: 0;
+    border-radius: 4px;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: .3s;
+
+    z-index: 900;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    background: #ffc43d;
+    transform: translateY(-4px);
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+    .services {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .why {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 17px 0;
+    }
+
+    .nav {
+        position: fixed;
+        inset: 0;
+        background: rgba(9,11,13,.97);
+        backdrop-filter: blur(15px);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 30px;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: .35s;
+    }
+
+    .nav.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav a {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .hero {
+        min-height: 700px;
+    }
+
+    .about-grid,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .why,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    .hero-text {
+        font-size: 17px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
+
+    .back-top {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress"></div>
+
+<header id="header">
+
+    <div class="container header-inner">
+
+        <div class="logo">
+            ГЛОБАЛ<span>ТРАНС</span>ИНВЕСТ
+        </div>
+
+        <nav class="nav" id="nav">
+
+            <a href="#about">О компании</a>
+            <a href="#services">Услуги</a>
+            <a href="#projects">Проекты</a>
+            <a href="#contacts">Контакты</a>
+
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                Производственный аутсорсинг • с 2019 года
+            </div>
+
+            <h1>
+                Глобал<br>
+                <span>Транс</span>Инвест
+            </h1>
+
+            <p class="hero-text">
+                Ремонт технологического оборудования
+                и строительно-монтажные работы
+                для предприятий угольной и горнодобывающей отрасли.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn btn-primary" href="#contacts">
+                    Связаться с нами
+                </a>
+
+                <a class="btn btn-outline" href="#projects">
+                    Наши проекты
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section-light">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="reveal-left">
+
+                <div class="badge">
+                    О компании
+                </div>
+
+                <h2 class="section-title">
+                    Работаем<br>
+                    <span>с 2019 года</span>
+                </h2>
+
+                <div class="about-text">
+
+                    <p>
+                        ООО «ГлобалТрансИнвест» оказывает услуги
+                        по ремонту технологического оборудования
+                        и выполняет строительно-монтажные работы
+                        на предприятиях угольной и горнодобывающей отрасли.
+                    </p>
+
+                    <p>
+                        Компания имеет сертификат СРО для проведения
+                        работ на особо опасных объектах, а также сертификат
+                        соответствия интегрированной системы менеджмента
+                        качества и охраны труда ISO 9001:2015.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat reveal">
+                    <div class="stat-number">2019</div>
+                    <div class="stat-text">
+                        Год начала работы компании
+                    </div>
+                </div>
+
+                <div class="stat reveal">
+                    <div class="stat-number">ISO</div>
+                    <div class="stat-text">
+                        ISO 9001:2015
+                    </div>
+                </div>
+
+                <div class="stat reveal">
+                    <div class="stat-number">СРО</div>
+                    <div class="stat-text">
+                        Работы на особо опасных объектах
+                    </div>
+                </div>
+
+                <div class="stat reveal">
+                    <div class="stat-number">B2B</div>
+                    <div class="stat-text">
+                        Промышленный сектор
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services" class="section-dark">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="badge">
+                Что мы делаем
+            </div>
+
+            <h2 class="section-title">
+                Наши <span>услуги</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Комплексные работы для промышленных предприятий
+                и производственных объектов.
+            </p>
+
+        </div>
+
+        <div class="services">
+
+            <div class="service reveal">
+                <div class="service-number">01 / РЕМОНТ</div>
+
+                <h3>
+                    Технологическое оборудование
+                </h3>
+
+                <p>
+                    Ремонт и капитальное восстановление
+                    промышленного оборудования.
+                </p>
+            </div>
+
+
+            <div class="service reveal">
+                <div class="service-number">02 / СТРОИТЕЛЬСТВО</div>
+
+                <h3>
+                    Строительно-монтажные работы
+                </h3>
+
+                <p>
+                    Монтаж, демонтаж, восстановление
+                    и усиление конструкций.
+                </p>
+            </div>
+
+
+            <div class="service reveal">
+                <div class="service-number">03 / МЕТАЛЛ</div>
+
+                <h3>
+                    Металлоконструкции
+                </h3>
+
+                <p>
+                    Изготовление, монтаж, ремонт
+                    и усиление металлоконструкций.
+                </p>
+            </div>
+
+
+            <div class="service reveal">
+                <div class="service-number">04 / ТРУБОПРОВОДЫ</div>
+
+                <h3>
+                    Трубопроводные системы
+                </h3>
+
+                <p>
+                    Демонтаж, монтаж трубопроводов,
+                    отводов, фланцев и арматуры.
+                </p>
+            </div>
+
+
+            <div class="service reveal">
+                <div class="service-number">05 / КРОВЛЯ</div>
+
+                <h3>
+                    Ремонт кровель
+                </h3>
+
+                <p>
+                    Демонтаж и восстановление кровельных
+                    покрытий промышленных объектов.
+                </p>
+            </div>
+
+
+            <div class="service reveal">
+                <div class="service-number">06 / ОБСЛУЖИВАНИЕ</div>
+
+                <h3>
+                    Производственный аутсорсинг
+                </h3>
+
+                <p>
+                    Комплексное выполнение ремонтных
+                    и производственных задач.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="section-light">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="badge">
+                Опыт
+            </div>
+
+            <h2 class="section-title">
+                Наши <span>проекты</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Выполненные работы на промышленных предприятиях
+                и производственных объектах.
+            </p>
+
+        </div>
+
+        <div class="projects">
+
+            <div class="project reveal">
+                <h3>ОФ «Обуховская»</h3>
+
+                <p>
+                    Ремонт кровли, ремонт и торкретирование
+                    кирпичных стен, усиление металлоконструкций,
+                    ремонт моста и замена технологического трубопровода.
+                </p>
+
+                <span class="project-tag">
+                    АО «Шахтоуправление «Обуховская»
+                </span>
+            </div>
+
+
+            <div class="project reveal">
+                <h3>Щебёночный карьер</h3>
+
+                <p>
+                    Изготовление и монтаж опорной рамы,
+                    разгрузочной ванны и грохота ГИС-63,
+                    желобов и обслуживающих площадок,
+                    монтаж ленточных конвейеров.
+                </p>
+
+                <span class="project-tag">
+                    Монтаж горно-технологического оборудования
+                </span>
+            </div>
+
+
+            <div class="project reveal">
+                <h3>ЮГМК</h3>
+
+                <p>
+                    Капитальный ремонт дверей коксовых печей,
+                    ремонт агломашины, ремонт металлоконструкций
+                    бункеров и подбункерного помещения.
+                </p>
+
+                <span class="project-tag">
+                    Промышленное оборудование
+                </span>
+            </div>
+
+
+            <div class="project reveal">
+                <h3>ОЭМК им. А.А. Угарова</h3>
+
+                <p>
+                    Текущий ремонт механического оборудования,
+                    капитальный ремонт трубопроводов и
+                    энергооборудования.
+                </p>
+
+                <span class="project-tag">
+                    Комплексное обслуживание цеха
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY -->
+
+<section class="section-dark">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="badge">
+                Наши преимущества
+            </div>
+
+            <h2 class="section-title">
+                Почему <span>мы</span>
+            </h2>
+
+        </div>
+
+        <div class="why">
+
+            <div class="why-item reveal">
+                <strong>01</strong>
+                <span>
+                    Опыт работы с 2019 года
+                </span>
+            </div>
+
+            <div class="why-item reveal">
+                <strong>02</strong>
+                <span>
+                    Промышленная специализация
+                </span>
+            </div>
+
+            <div class="why-item reveal">
+                <strong>03</strong>
+                <span>
+                    СРО для работ на особо опасных объектах
+                </span>
+            </div>
+
+            <div class="why-item reveal">
+                <strong>04</strong>
+                <span>
+                    Система менеджмента ISO 9001:2015
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACTS -->
+
+<section id="contacts" class="section-light">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <div class="badge">
+                Связаться с нами
+            </div>
+
+            <h2 class="section-title">
+                Обсудим <span>задачу</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Напишите или позвоните нам — обсудим ваш объект,
+                необходимые работы и формат сотрудничества.
+            </p>
+
+        </div>
+
+        <div class="contact">
+
+            <div class="contact-card reveal">
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        Компания
+                    </div>
+
+                    <div class="contact-value">
+                        ООО «ГЛОБАЛТРАНСИНВЕСТ»
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        Адрес
+                    </div>
+
+                    <div class="contact-value">
+                        344023, г. Ростов-на-Дону,
+                        пр. Ленина, дом 100/1, ком. 302
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        E-mail
+                    </div>
+
+                    <div class="contact-value">
+
+                        <a href="mailto:info@gtinvest.ru">
+                            info@gtinvest.ru
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-card reveal">
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        ИНН
+                    </div>
+
+                    <div class="contact-value">
+                        6161089843
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        КПП
+                    </div>
+
+                    <div class="contact-value">
+                        616101001
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-label">
+                        ОГРН
+                    </div>
+
+                    <div class="contact-value">
+                        1196196048971
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <a class="btn btn-primary"
+                       href="mailto:info@gtinvest.ru">
+
+                        Написать нам
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+            © 2026 ООО «ГЛОБАЛТРАНСИНВЕСТ»
+        </div>
+
+        <div>
+            Производственный аутсорсинг
+        </div>
+
+    </div>
+
+</footer>
+
+
+<button
+    class="back-top"
+    id="backTop"
+    aria-label="Наверх">
+    ↑
+</button>
+
+
+<script>
+
+/* =========================
+   HEADER
+========================= */
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+
+});
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+
+    menuToggle.classList.toggle("active");
+    nav.classList.toggle("active");
+    document.body.classList.toggle("menu-open");
+
+});
+
+
+nav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        menuToggle.classList.remove("active");
+        nav.classList.remove("active");
+        document.body.classList.remove("menu-open");
+
+    });
+
+});
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left"
+);
+
+const observer = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+revealElements.forEach((element, index) => {
+
+    element.style.transitionDelay =
+        `${(index % 4) * 0.08}s`;
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+const progress = document.querySelector(
+    ".scroll-progress"
+);
+
+window.addEventListener("scroll", () => {
+
+    const scrollTop = window.scrollY;
+
+    const documentHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const percentage =
+        (scrollTop / documentHeight) * 100;
+
+    progress.style.width =
+        percentage + "%";
+
+});
+
+
+/* =========================
+   BACK TO TOP
+========================= */
+
+const backTop =
+    document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+
+        backTop.classList.add("show");
+
+    } else {
+
+        backTop.classList.remove("show");
+
+    }
+
+});
+
+
+backTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================
+   CLOSE MENU ON ESC
+========================= */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        menuToggle.classList.remove("active");
+        nav.classList.remove("active");
+        document.body.classList.remove("menu-open");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
